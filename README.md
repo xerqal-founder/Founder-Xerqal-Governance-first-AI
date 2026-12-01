@@ -66,3 +66,11 @@ XERQAL OS™ and Spatial Intelligence Architecture™ are project identifiers. T
 **Sangmuan Valte**
 
 © 2026 Sangmuan Valte. All Rights Reserved.
+
+## Community & Contact
+
+I welcome thoughtful conversation about AI governance, reliable software, community learning, and research.
+
+My current public point of contact is GitHub. I welcome constructive discussions, research collaboration, technical feedback, and ideas that contribute to responsible AI development.
+
+**GitHub:** https://github.com/xerqal-founder/Founder-Xerqal-Governance-first-AI
