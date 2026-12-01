@@ -60,42 +60,36 @@ The proposed system is not assumed to possess human-like understanding. Its capa
 - expose provenance, permissions, and action boundaries; and
 - evaluate predictions against subsequent observations.
 
-## 3. Spatial Intelligence Architecture™
+## 3. Seven-Layer Spatial Intelligence Architecture™
 
-SIA is proposed as eight cooperating architectural spaces or functions.
+SIA is proposed as seven cooperating foundational layers. The Action Interface is treated as a higher-level system capability rather than an eighth foundational layer.
+
+The current SIA specification defines seven foundational layers:
 
 ### 3.1 Input Space
-
-Receives information from datasets, documents, APIs, sensors, user input, or other authorized sources. Input processing includes validation, normalization, timestamping, and source tracking.
+Collects data, signals, events, and observations from defined sources. It validates, normalizes, timestamps, and tracks provenance.
 
 ### 3.2 Representation Space
-
-Converts inputs into typed representations. A representation may include entities, attributes, events, vectors, symbolic labels, temporal intervals, or other task-appropriate structures.
+Converts information into structured entities, properties, features, events, and state representations.
 
 ### 3.3 Relationship Space
-
-Represents links among entities and states, including spatial, temporal, causal, semantic, hierarchical, and dependency relationships. Relationship types must be defined explicitly rather than inferred from proximity alone.
+Maps connections, dependencies, and interactions, including spatial, temporal, semantic, hierarchical, and task-specific relationships.
 
 ### 3.4 Metric-Symbolic Binding
-
-Associates numerical measurements with symbolic categories and contextual meaning. A binding should preserve units, measurement provenance, applicable context, and uncertainty. A numerical value should not be treated as a semantic fact without an interpretation rule.
+Connects numerical measurements with symbolic meaning, units, and context while preserving provenance and uncertainty.
 
 ### 3.5 Uncertainty Engine
-
-Tracks uncertainty arising from noisy observations, incomplete data, model limitations, ambiguity, and prediction error. It should distinguish, where feasible, measurement uncertainty, model uncertainty, and uncertainty about the task or objective.
+Evaluates confidence, ambiguity, missing information, measurement uncertainty, and uncertainty in derived or predicted values.
 
 ### 3.6 Optimization Kernel
-
-Evaluates candidate states or actions against objectives, constraints, costs, and risk measures. Optimization quality depends on the validity of the objective function, the completeness of constraints, and the adequacy of the underlying model.
+Searches for improved feasible configurations under explicit objectives, constraints, and risk criteria.
 
 ### 3.7 Reconstruction Engine
+Rebuilds missing, incomplete, or fragmented structures from available evidence and constraints, while marking inferred content and its uncertainty.
 
-Attempts to infer or rebuild a system representation from partial observations, historical records, or constraints. Reconstructed elements should be labelled with provenance and confidence rather than presented as directly observed facts.
+### Higher-level system capabilities
 
-### 3.8 Action Interface
-
-Produces explanations, recommendations, plans, or calls to authorized tools. Physical or consequential actions require separate permission checks, operational safeguards, and appropriate human oversight.
-
+The World Model, Objective and Governance System, Action Interface, and Feedback System operate above or across the seven foundational layers. They are not additional foundational layers.
 ## 4. The Spatial State Field
 
 The **Spatial State Field** is a proposed representation of the state of a system at a particular time or over a defined interval.
