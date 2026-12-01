@@ -1,107 +1,66 @@
-# XERQAL OS™ — System Architecture
+# Seven-Layer Spatial Intelligence Architecture
 
-**Document status:** Proposed architecture · Version 1.0  
-**Founder & Author:** Sangmuan Valte
+## 1. Overview
 
-## 1. Architectural objective
+The Spatial Intelligence Architecture (SIA) is a proposed computational architecture for transforming information into structured representations, mapping relationships, connecting metrics with symbolic meaning, evaluating uncertainty, optimizing configurations, and reconstructing incomplete structures.
 
-Spatial Intelligence Architecture™ (SIA) is proposed as a modular framework for transforming heterogeneous inputs into structured state representations, explicit relationships, uncertainty-aware reasoning, optimization, reconstruction, and governed outputs.
+## 2. Seven foundational layers
 
-The architecture is conceptual until modules are implemented and evaluated.
+### 01. Input Space
+Collects data, signals, events, and observations. Its intended outputs are validated inputs with source metadata and quality indicators.
 
-## 2. Layer responsibilities
+### 02. Representation Space
+Converts information into structured entities, properties, features, and state representations.
 
-| Layer | Input | Responsibility | Output |
-| --- | --- | --- | --- |
-| Input Space | Data, documents, events, sensor readings | Validate, normalize, timestamp, track provenance | Normalized observations |
-| Representation Space | Normalized observations | Build typed entities, properties, events, and features | Structured representations |
-| Relationship Space | Entities and properties | Encode typed links, dependencies, and context | Relationship model |
-| Metric-Symbolic Binding | Measurements and symbolic vocabularies | Bind values to context-sensitive meanings | Auditable bindings |
-| Spatial State Field | Representations and relationships | Maintain task-relevant state over time | Versioned state estimate |
-| Uncertainty Engine | Observations, estimates, model outputs | Estimate, calibrate, and expose uncertainty | Uncertainty annotations |
-| Optimization Kernel | Objectives, constraints, candidate states/actions | Compare alternatives | Ranked candidate solutions |
-| Reconstruction Engine | Partial evidence and constraints | Infer missing structure or prior state | Reconstructed model with provenance |
-| Action Interface | Approved plans and outputs | Present recommendations or invoke authorized tools | Governed output/action |
+### 03. Relationship Space
+Maps connections, dependencies, and interactions among represented elements.
 
-## 3. Cross-cutting requirements
+### 04. Metric-Symbolic Binding
+Connects numerical measurements with symbolic meaning, units, and context.
 
-### Provenance
+### 05. Uncertainty Engine
+Evaluates confidence, ambiguity, and uncertainty, including uncertainty associated with sources and derived structures.
 
-Every observation and inference should be traceable to its source, timestamp, transformation, and relevant model or rule.
+### 06. Optimization Kernel
+Searches for improved feasible configurations under explicit objectives and constraints.
 
-### Temporal consistency
+### 07. Reconstruction Engine
+Rebuilds missing, incomplete, or fragmented structures using available evidence and constraints.
 
-Representations should specify when they are valid. The system should distinguish current, historical, and predicted states.
+## 3. Conceptual processing flow
 
-### Units and coordinate frames
+Input → Representation → Relationships → Metric-Symbolic Binding → Uncertainty → Optimization → Reconstruction.
 
-Physical quantities should carry units. Spatial quantities should identify coordinate frames and transformations where applicable.
+The flow is conceptual. Specific applications may require iterative processing, feedback, parallel execution, or different ordering.
 
-### Uncertainty
+## 4. Shared state representation
 
-Uncertainty should travel with estimates and predictions. Missing information should not silently become a certain value.
+The Spatial State Field is proposed as a shared representation connecting:
 
-### Governance
+`S(t) = {E(t), P(t), R(t), C(t), U(t), O(t)}`
 
-Permissions, constraints, escalation rules, and action limits should be checked independently of the planner's desire to complete a task.
+Where E represents entities, P properties, R relationships, C context and constraints, U uncertainty, and O objectives.
 
-### Observability
+## 5. Higher-level system capabilities
 
-Log inputs, model versions, decisions, uncertainty, policy checks, and outcomes in a way that supports audit and debugging, subject to privacy and security requirements.
+These capabilities operate above or across the seven foundational layers:
 
-## 4. Conceptual state schema
+- **World Model:** Represents changing states and estimates possible future states.
+- **Objective and Governance System:** Defines goals, constraints, permissions, and acceptable risk.
+- **Action Interface:** Converts approved decisions into outputs or authorized actions.
+- **Feedback System:** Compares outcomes with predictions and supports state updates.
 
-A candidate abstract state representation is:
+They are not additional foundational layers.
 
-```
-State = {
-  entities,
-  attributes,
-  relationships,
-  events,
-  context,
-  constraints,
-  objectives,
-  uncertainty,
-  provenance,
-  timestamp
-}
-```
+## 6. Design principles
 
-This schema is intentionally technology-neutral. Implementation should begin with a narrow domain and define explicit types and validation rules.
+- Preserve provenance and context.
+- Represent uncertainty explicitly.
+- Separate observations from inferences.
+- Make objectives and constraints explicit.
+- Separate optimization proposals from authorization.
+- Validate performance through reproducible experiments.
 
-## 5. Decision and action boundary
+## 7. Status
 
-The planner may generate candidate actions, but generation is not authorization. Before execution, the system should verify:
-
-1. the action is within the declared task scope;
-2. the actor or system has permission;
-3. hard constraints and safety rules are satisfied;
-4. uncertainty and risk are within approved limits;
-5. required human approval has been obtained; and
-6. the action can be monitored and, where possible, safely stopped or reversed.
-
-For an initial prototype, the action interface should operate only in simulation.
-
-## 6. Suggested implementation sequence
-
-1. Define state and observation schemas.
-2. Implement a deterministic simulation environment.
-3. Add state estimation and relationship representation.
-4. Add objective and constraint handling.
-5. Add prediction and candidate-action evaluation.
-6. Add uncertainty reporting and abstention logic.
-7. Add evaluation, logging, and reproducible tests.
-8. Only after validation, investigate constrained sensor or robotics integration.
-
-## 7. Architecture decision records
-
-Significant design decisions should be recorded in the research log with:
-- problem and context;
-- options considered;
-- decision and rationale;
-- trade-offs and risks;
-- validation plan; and
-- date and revision.
-
-This document should evolve alongside implementation evidence.
+This document specifies a proposed architecture. It does not assert that all components have been implemented, experimentally validated, or demonstrated to outperform existing systems.
